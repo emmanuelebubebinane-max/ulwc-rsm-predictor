@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive RSM platform for predicting and optimizing 28-day compressive strength of ultra-lightweight concrete for prefabricated modular buildings." />
+  <meta name="theme-color" content="#0b1f2a" />
+  <title>ULWC RSM Prediction Platform | MOUAU Civil Engineering</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="ULWC RSM Platform home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>ULWC-RSM</strong><small>Prediction Platform</small></span>
+      </a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#predictor">Predict</a>
+        <a href="#surface">Response Surface</a>
+        <a href="#model">Model</a>
+        <a href="#optimization">Optimization</a>
+        <a href="#data">Data</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="hero-grid shell">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Civil Engineering Research Decision Support</span>
+          <h1>Ultra-lightweight concrete strength prediction, explained by engineering statistics.</h1>
+          <p class="hero-lead">A browser-based Response Surface Methodology platform for predicting 28-day compressive strength within the validated experimental domain of the study.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#predictor">Open predictor</a>
+            <a class="button ghost" href="#model">Inspect model</a>
+          </div>
+          <div class="trust-line"><span class="status-dot"></span> Static, client-side computation • Netlify-ready • No server required</div>
+        </div>
+        <aside class="hero-panel reveal" aria-label="Study profile">
+          <div class="panel-accent"></div>
+          <p class="mini-label">Research study</p>
+          <h2>Optimization of Ultra-Lightweight Concrete for Prefabricated Modular Buildings</h2>
+          <dl class="identity-grid">
+            <div><dt>Student</dt><dd>CHUKWUEMEKA DAVID CHIDIEBERE</dd></div>
+            <div><dt>Reg. No.</dt><dd>MOUAU/CIE/20/109154</dd></div>
+            <div><dt>Supervisor</dt><dd>Engr. Dr. H. O. Ozioko</dd></div>
+            <div><dt>Department</dt><dd>Civil Engineering, MOUAU</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-label="Model headline metrics">
+      <div class="shell metrics-grid">
+        <article class="metric-card"><span>CCD runs</span><strong>30</strong><small>factorial, axial & centre points</small></article>
+        <article class="metric-card"><span>Model R²</span><strong>0.9980</strong><small>quadratic RSM fit</small></article>
+        <article class="metric-card"><span>5-fold CV R²</span><strong>0.9929</strong><small>out-of-fold aggregate</small></article>
+        <article class="metric-card"><span>Global maximum</span><strong>39.71 MPa</strong><small>within bounded study domain</small></article>
+      </div>
+    </section>
+
+    <section id="predictor" class="section shell">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Interactive prediction</span><h2>28-day compressive-strength predictor</h2></div>
+        <p>Set the four physical mixture factors. The platform converts them to coded variables and evaluates the fitted quadratic RSM equation directly in your browser.</p>
+      </div>
+
+      <div class="predictor-layout">
+        <form class="control-card reveal" id="predictor-form" novalidate>
+          <div class="card-head">
+            <div><span class="mini-label">Input space</span><h3>Mixture factors</h3></div>
+            <button type="button" class="text-button" id="reset-btn">Reset centre point</button>
+          </div>
+
+          <div id="factor-controls" class="factor-controls"></div>
+
+          <div class="preset-row" aria-label="Prediction presets">
+            <button type="button" class="chip-button" data-preset="centre">Centre mix</button>
+            <button type="button" class="chip-button" data-preset="sweet">Sweet-spot median</button>
+            <button type="button" class="chip-button emphasis" data-preset="optimum">Global optimum</button>
+          </div>
+          <div id="validation-message" class="validation-message" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="result-card reveal" aria-live="polite">
+          <div class="result-topline"><span class="mini-label">RSM prediction</span><span id="domain-badge" class="badge good">Within model domain</span></div>
+          <div class="strength-readout">
+            <span id="predicted-strength">—</span><small>MPa</small>
+          </div>
+          <div class="strength-label">Predicted 28-day compressive strength</div>
+          <div class="gauge" aria-hidden="true"><span id="gauge-fill"></span></div>
+          <div class="result-grid">
+            <div><span>Nearest observed run</span><strong id="nearest-run">—</strong></div>
+            <div><span>Observed strength</span><strong id="nearest-strength">—</strong></div>
+            <div><span>CV RMSE reference</span><strong>0.612 MPa</strong></div>
+            <div><span>Sweet-spot status</span><strong id="sweet-status">—</strong></div>
+          </div>
+          <div class="coded-box">
+            <span>Coded coordinates</span>
+            <code id="coded-values">A = — · B = — · C = — · D = —</code>
+          </div>
+          <p class="engineering-note" id="engineering-note">Prediction guidance will appear here.</p>
+          <p class="disclaimer">Use within the stated factor bounds only. Model output supports mixture screening and does not replace laboratory confirmation or structural design checks.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="surface" class="section surface-section">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Interaction explorer</span><h2>Live RSM response surface</h2></div>
+          <p>Explore any two factors on a colour-mapped response plane. The remaining two factors are held at their current predictor values, so the interaction map stays synchronized with the selected mixture.</p>
+        </div>
+        <div class="surface-layout">
+          <div class="chart-card reveal">
+            <div class="chart-toolbar">
+              <label>X-axis <select id="surface-x"></select></label>
+              <label>Y-axis <select id="surface-y"></select></label>
+            </div>
+            <div class="canvas-wrap surface-canvas-wrap">
+              <canvas id="surface-canvas" width="900" height="560" aria-label="Interactive RSM response surface heatmap"></canvas>
+            </div>
+            <div class="legend-row"><span>Lower predicted strength</span><div class="gradient-bar"></div><span>Higher predicted strength</span></div>
+          </div>
+          <aside class="insight-card reveal">
+            <span class="mini-label">Engineering interpretation</span>
+            <h3 id="surface-title">w/b × LWA interaction</h3>
+            <p id="surface-insight">The surface interpretation will update with the selected factor pair.</p>
+            <div class="surface-kpis">
+              <div><span>Plane minimum</span><strong id="plane-min">—</strong></div>
+              <div><span>Plane maximum</span><strong id="plane-max">—</strong></div>
+              <div><span>Current point</span><strong id="plane-current">—</strong></div>
+            </div>
+            <p class="small-copy">The marker shows the current predictor input. Heatmap values are calculated from the same coded quadratic equation used by the numerical predictor.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="section shell">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Model transparency</span><h2>RSM equation, adequacy and diagnostics</h2></div>
+        <p>The platform exposes the actual coded-variable equation and validation evidence rather than treating the predictor as a black box.</p>
+      </div>
+
+      <article class="equation-card reveal">
+        <div class="card-head"><div><span class="mini-label">Quadratic model</span><h3>28-day compressive strength, f′c,28</h3></div><span class="badge neutral">Coded variables</span></div>
+        <div class="equation" id="model-equation">f′c,28 = 32.325 − 4.2525A − 5.1983B + 2.7625C + 1.145D − 2.1819A² − 1.6319B² − 1.1656C² − 1.1356D² − 1.8775AB + 1.1425AC − 0.0962AD − 0.1563BC − 0.0700BD + 0.7325CD</div>
+        <div class="coding-grid">
+          <code>A = (w/b − 0.33) / 0.025</code>
+          <code>B = (LWA − 45) / 5</code>
+          <code>C = (SCM − 25) / 5</code>
+          <code>D = (SP − 1.00) / 0.20</code>
+        </div>
+      </article>
+
+      <div class="diagnostic-grid">
+        <article class="diagnostic-card reveal"><span>R²</span><strong>0.9980</strong><p>Explained variation inside the fitted CCD domain.</p></article>
+        <article class="diagnostic-card reveal"><span>Adjusted R²</span><strong>0.9961</strong><p>High fit retained after accounting for model complexity.</p></article>
+        <article class="diagnostic-card reveal"><span>Predicted R²</span><strong>0.9923</strong><p>PRESS-based prediction capability remained close to fitted performance.</p></article>
+        <article class="diagnostic-card reveal"><span>Lack-of-fit p</span><strong>0.772</strong><p>Non-significant lack of fit relative to replicated pure error.</p></article>
+      </div>
+
+      <div class="chart-grid two-col">
+        <article class="chart-card reveal">
+          <div class="card-head"><div><span class="mini-label">Parity check</span><h3>Observed vs RSM-predicted strength</h3></div><span class="badge good">30 runs</span></div>
+          <div class="canvas-wrap"><canvas id="parity-canvas" width="720" height="480" aria-label="Observed versus predicted compressive strength chart"></canvas></div>
+        </article>
+        <article class="chart-card reveal">
+          <div class="card-head"><div><span class="mini-label">ANOVA effect scale</span><h3>F-statistic ranking</h3></div><span class="badge neutral">Log scale</span></div>
+          <div id="anova-bars" class="bar-chart" aria-label="ANOVA F-statistic ranking"></div>
+        </article>
+      </div>
+
+      <article class="chart-card reveal cv-card">
+        <div class="card-head"><div><span class="mini-label">Generalization audit</span><h3>Five-fold cross-validation</h3></div><span class="badge good">Aggregate R² 0.9929</span></div>
+        <div class="cv-layout">
+          <div class="canvas-wrap"><canvas id="cv-canvas" width="820" height="380" aria-label="Cross-validation fold metrics chart"></canvas></div>
+          <div class="cv-summary">
+            <div><span>CV RMSE</span><strong>0.612 MPa</strong></div>
+            <div><span>CV MAE</span><strong>0.489 MPa</strong></div>
+            <div><span>CV MAPE</span><strong>2.05%</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="optimization" class="section optimization-section">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Bounded optimization</span><h2>Global optimum and robust operating window</h2></div>
+          <p>The maximum-strength point is paired with a 95% high-strength sweet-spot window, providing a practical production region rather than a single over-precise recipe.</p>
+        </div>
+
+        <div class="optimization-grid">
+          <article class="optimum-card reveal">
+            <span class="mini-label">Global RSM maximum</span>
+            <div class="optimum-strength"><strong>39.7096</strong><span>MPa</span></div>
+            <dl class="optimum-factors">
+              <div><dt>w/b</dt><dd>0.3368</dd></div>
+              <div><dt>LWA volume</dt><dd>35.7057%</dd></div>
+              <div><dt>SCM replacement</dt><dd>33.9863%</dd></div>
+              <div><dt>SP dosage</dt><dd>1.2259%</dd></div>
+            </dl>
+            <button type="button" class="button primary full" id="apply-optimum">Load optimum in predictor</button>
+          </article>
+
+          <article class="sweet-card reveal">
+            <div class="card-head"><div><span class="mini-label">95% strength sweet spot</span><h3>Quantile-defined factor window</h3></div></div>
+            <div id="sweet-ranges" class="range-list"></div>
+            <p class="small-copy">The sweet spot represents factor combinations near the upper strength region. Routine implementation should still verify slump, setting behaviour, water absorption and compressive strength experimentally.</p>
+          </article>
+        </div>
+
+        <article class="confirmation-card reveal">
+          <div class="card-head"><div><span class="mini-label">Experimental confirmation</span><h3>Predicted vs observed confirmation mixtures</h3></div><span class="badge good">Max |residual| = 0.31 MPa</span></div>
+          <div class="table-wrap"><table id="confirmation-table"><thead><tr><th>Mix</th><th>w/b</th><th>LWA %</th><th>SCM %</th><th>SP %</th><th>Predicted MPa</th><th>Observed MPa</th><th>Residual MPa</th></tr></thead><tbody></tbody></table></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="data" class="section shell">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Traceable evidence</span><h2>Experimental dataset explorer</h2></div>
+        <p>Search and sort the 30-run CCD record used for the strength model. The table combines mixture factors, age-strength development, water absorption, fitted predictions and cross-validated predictions.</p>
+      </div>
+      <article class="data-card reveal">
+        <div class="data-toolbar">
+          <label class="search-box"><span>Search runs</span><input id="data-search" type="search" placeholder="e.g., run 26 or 37.54" /></label>
+          <label><span>Minimum f′c,28</span><select id="strength-filter"><option value="0">All strengths</option><option value="20">≥ 20 MPa</option><option value="25">≥ 25 MPa</option><option value="30">≥ 30 MPa</option><option value="35">≥ 35 MPa</option></select></label>
+          <button type="button" class="button ghost dark" id="download-csv">Export CSV</button>
+        </div>
+        <div class="table-wrap data-table-wrap">
+          <table id="data-table">
+            <thead><tr>
+              <th data-key="run">Run</th><th data-key="wb">w/b</th><th data-key="lwa">LWA %</th><th data-key="scm">SCM %</th><th data-key="sp">SP %</th><th data-key="waterAbsorption">Absorption %</th><th data-key="fc7">f′c7</th><th data-key="fc14">f′c14</th><th data-key="fc28">f′c28</th><th data-key="predicted">RSM pred.</th><th data-key="cvPredicted">CV pred.</th>
+            </tr></thead><tbody></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="row-count">0 runs shown</span><span>Strength values in MPa</span></div>
+      </article>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="shell about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow">Research provenance</span>
+          <h2>Built around the study, not around a generic calculator.</h2>
+          <p>This platform implements the compressive-strength RSM, experimental CCD records, model diagnostics, cross-validation evidence, optimization point, sweet-spot ranges and confirmation data reported for the ultra-lightweight concrete study.</p>
+          <p>Its purpose is research communication, bounded mixture screening and transparent engineering decision support.</p>
+        </div>
+        <div class="people-grid reveal">
+          <article><span class="role">Researcher</span><h3>CHUKWUEMEKA DAVID CHIDIEBERE</h3><p>MOUAU/CIE/20/109154</p></article>
+          <article><span class="role">Supervisor</span><h3>Engr. Dr. H. O. Ozioko</h3><p>Department of Civil Engineering</p></article>
+          <article><span class="role">Institution</span><h3>Michael Okpara University of Agriculture, Umudike</h3><p>Department of Civil Engineering</p></article>
+          <article class="developer-card"><span class="role">Platform developer</span><h3>Eze Emmanuel Ebube</h3><p>For technical enquiries and deployment support:</p><a href="mailto:emmanueleube450@gmail.com">emmanueleube450@gmail.com</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-strip">
+      <div class="shell contact-inner reveal">
+        <div><span class="mini-label">Technical contact</span><h2>Questions about the web platform or Netlify deployment?</h2></div>
+        <a class="button light" href="mailto:emmanueleube450@gmail.com?subject=ULWC%20RSM%20Platform%20Enquiry">Contact the developer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div><strong>ULWC-RSM Prediction Platform</strong><p>Department of Civil Engineering, Michael Okpara University of Agriculture, Umudike.</p></div>
+      <div class="footer-meta"><span>Research: Chukwuemeka David Chidiebere</span><span>Supervision: Engr. Dr. H. O. Ozioko</span><span>Platform development: Eze Emmanuel Ebube</span></div>
+    </div>
+  </footer>
+
+  <noscript><div class="noscript">This prediction platform requires JavaScript to evaluate the RSM model and render the interactive charts.</div></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

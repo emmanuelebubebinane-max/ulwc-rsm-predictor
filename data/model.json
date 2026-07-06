@@ -1,0 +1,95 @@
+{
+  "study": {
+    "title": "Optimization of Ultra-Lightweight Concrete for Prefabricated Modular Buildings",
+    "student": "CHUKWUEMEKA DAVID CHIDIEBERE",
+    "registration": "MOUAU/CIE/20/109154",
+    "supervisor": "Engr. Dr. H. O. Ozioko",
+    "department": "Department of Civil Engineering",
+    "institution": "Michael Okpara University of Agriculture, Umudike",
+    "developer": "Eze Emmanuel Ebube",
+    "developerEmail": "emmanueleube450@gmail.com"
+  },
+  "response": "28-day compressive strength",
+  "unit": "MPa",
+  "coding": {
+    "A": {"name":"Water-to-binder ratio", "symbol":"w/b", "min":0.28, "center":0.33, "step":0.025, "max":0.38},
+    "B": {"name":"Lightweight aggregate volume", "symbol":"LWA", "min":35, "center":45, "step":5, "max":55, "unit":"%"},
+    "C": {"name":"SCM replacement", "symbol":"SCM", "min":15, "center":25, "step":5, "max":35, "unit":"%"},
+    "D": {"name":"Superplasticizer dosage", "symbol":"SP", "min":0.6, "center":1.0, "step":0.2, "max":1.4, "unit":"% binder"}
+  },
+  "coefficients": {
+    "intercept": 32.325,
+    "A": -4.2525,
+    "B": -5.1983,
+    "C": 2.7625,
+    "D": 1.145,
+    "A2": -2.1819,
+    "B2": -1.6319,
+    "C2": -1.1656,
+    "D2": -1.1356,
+    "AB": -1.8775,
+    "AC": 1.1425,
+    "AD": -0.0962,
+    "BC": -0.1563,
+    "BD": -0.07,
+    "CD": 0.7325
+  },
+  "metrics": {
+    "r2": 0.9980,
+    "adjustedR2": 0.9961,
+    "predictedR2": 0.9923,
+    "rmse": 0.327,
+    "mae": 0.253,
+    "overallF": 528.8,
+    "modelP": 1.39e-17,
+    "lackOfFitP": 0.772,
+    "cvR2": 0.9929,
+    "cvRmse": 0.612,
+    "cvMae": 0.489,
+    "cvMape": 2.05
+  },
+  "cvFolds": [
+    {"fold":1,"n":6,"r2":0.9938,"rmse":0.6174,"mae":0.5309,"mape":2.643},
+    {"fold":2,"n":6,"r2":0.9889,"rmse":0.6290,"mae":0.5522,"mape":2.3193},
+    {"fold":3,"n":6,"r2":0.9952,"rmse":0.6432,"mae":0.5424,"mape":2.6541},
+    {"fold":4,"n":6,"r2":0.9781,"rmse":0.5640,"mae":0.3548,"mape":1.0731},
+    {"fold":5,"n":6,"r2":0.9883,"rmse":0.6060,"mae":0.4629,"mape":1.5658}
+  ],
+  "anovaF": [
+    {"term":"A: w/b","f":2028.42},
+    {"term":"B: LWA","f":3030.18},
+    {"term":"C: SCM","f":856.41},
+    {"term":"D: SP","f":147.15},
+    {"term":"A²","f":610.20},
+    {"term":"B²","f":341.35},
+    {"term":"C²","f":174.25},
+    {"term":"D²","f":165.18},
+    {"term":"A×B","f":263.97},
+    {"term":"A×C","f":97.69},
+    {"term":"A×D","f":0.71},
+    {"term":"B×C","f":1.84},
+    {"term":"B×D","f":0.36},
+    {"term":"C×D","f":40.25}
+  ],
+  "optimum": {
+    "wb":0.3368,
+    "lwa":35.7057,
+    "scm":33.9863,
+    "sp":1.2259,
+    "predictedStrength":39.7096
+  },
+  "sweetSpot": {
+    "threshold":"95% of global maximum predicted strength",
+    "wb":{"p05":0.3129,"median":0.3282,"p95":0.3487},
+    "lwa":{"p05":35.2796,"median":37.7018,"p95":40.9430},
+    "scm":{"p05":27.9691,"median":31.6911,"p95":34.6536},
+    "sp":{"p05":1.0174,"median":1.1853,"p95":1.3580}
+  },
+  "confirmation": [
+    {"mix":"C1","wb":0.3368,"lwa":35.7057,"scm":33.9863,"sp":1.2259,"predicted":39.7096,"observed":39.5296,"residual":-0.18},
+    {"mix":"C2","wb":0.3393,"lwa":35.7057,"scm":33.9863,"sp":1.2259,"predicted":39.6878,"observed":39.9278,"residual":0.24},
+    {"mix":"C3","wb":0.3368,"lwa":36.2057,"scm":33.9863,"sp":1.2259,"predicted":39.6933,"observed":39.3833,"residual":-0.31},
+    {"mix":"C4","wb":0.3368,"lwa":35.7057,"scm":33.4863,"sp":1.2259,"predicted":39.6980,"observed":39.8480,"residual":0.15},
+    {"mix":"C5","wb":0.3368,"lwa":35.7057,"scm":33.9863,"sp":1.2059,"predicted":39.6983,"observed":39.6083,"residual":-0.09}
+  ]
+}
